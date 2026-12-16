@@ -6,160 +6,212 @@
 <title>Aiden Palladino</title>
 <style>
   :root{
-    --bg:#0a0f16; --panel:#0e1722; --border:#1b2a3a;
-    --text:#e6edf3; --muted:#9fb3c8; --accent:#39d0d8; --accent2:#1f6feb; --link:#56d4dd;
+    --bg:#0b111a; --panel:#101926; --panel2:#0a1018; --border:#1e2b3b;
+    --text:#e6edf3; --muted:#8b9cb2; --accent:#39d0d8; --accent2:#58a6ff;
+    --serif:Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    background:radial-gradient(1200px 400px at 50% -100px,#0c1a28 0,var(--bg) 70%);
-    color:var(--text);
+    background:radial-gradient(1200px 420px at 50% -120px,#0e1d2d 0,var(--bg) 70%);
+    color:var(--text); min-height:100vh; padding:0 16px; line-height:1.6;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.6; padding:0 16px; min-height:100vh;
   }
-  .wrap{max-width:880px; margin:0 auto; padding:40px 0 64px}
-  .masthead{text-align:center; padding:28px 0 6px}
-  .masthead h1{font-size:2.8rem; letter-spacing:-1px; font-weight:700}
-  .role{color:var(--accent); font-weight:600; margin-top:6px; font-size:1.05rem}
-  .links{margin-top:20px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+  a{color:var(--accent2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:900px; margin:0 auto; padding:40px 0 64px}
+  .panel{background:var(--panel); border:1px solid var(--border); border-radius:12px}
+
+  /* hero */
+  .hero{display:flex; gap:32px; align-items:center; padding:32px}
+  .hero img{width:150px; height:150px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); flex-shrink:0}
+  .prompt{font-family:var(--mono); font-size:.85rem; color:var(--accent)}
+  .cur{animation:bl 1s steps(1) infinite} @keyframes bl{50%{opacity:0}}
+  .hero h1{font-family:var(--serif); font-size:2.6rem; line-height:1.15; letter-spacing:-.5px; margin-top:4px}
+  .hero .role{font-family:var(--serif); font-weight:700; font-size:1.15rem; margin-top:6px}
+  .hero .status{font-family:var(--serif); font-style:italic; color:var(--accent2); margin-top:4px}
+  .links{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
   .links a{
-    color:var(--link); text-decoration:none; border:1px solid var(--border);
-    background:var(--panel); padding:8px 18px; border-radius:6px; font-size:0.9rem;
-    font-weight:600; letter-spacing:.3px; transition:border-color .15s,color .15s
+    color:var(--accent); border:1px solid #214451; background:#0e2230; padding:7px 16px;
+    border-radius:999px; font-size:.86rem; font-weight:600; transition:border-color .15s, transform .15s
   }
-  .links a:hover{border-color:var(--accent); color:var(--accent)}
-  h2{
-    font-size:1.35rem; margin:44px 0 18px; letter-spacing:-0.3px;
-    padding-left:12px; border-left:3px solid var(--accent)
-  }
-  .card{
-    background:var(--panel); border:1px solid var(--border);
-    border-radius:8px; padding:20px 22px; margin-bottom:14px;
-    transition:border-color .15s,transform .15s
-  }
-  .card:hover{border-color:var(--accent); transform:translateY(-2px)}
-  .card h3{font-size:1.12rem}
-  .card h3 a{color:var(--link); text-decoration:none}
-  .card h3 a:hover{text-decoration:underline}
-  .card p{color:var(--muted); margin-top:8px; font-size:0.96rem}
-  .tags{margin-top:12px; display:flex; gap:7px; flex-wrap:wrap}
-  .tag{
-    font-size:0.76rem; color:var(--accent); background:#0c1b24;
-    border:1px solid #214451; padding:3px 10px; border-radius:20px
-  }
+  .links a:hover{border-color:var(--accent); text-decoration:none; transform:translateY(-1px)}
+
+  /* sections */
+  section{margin-top:44px}
+  .sh{display:flex; align-items:center; gap:10px}
+  .sh::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--accent); animation:pulse 2.4s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h2{font-family:var(--serif); font-size:1.45rem}
+  .sub{color:var(--muted); font-size:.9rem; margin:2px 0 18px}
+
+  .glance{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  .stat{padding:18px 20px}
+  .stat b{display:block; font-family:var(--serif); font-size:1.7rem; color:var(--accent); line-height:1.2}
+  .stat span{display:block; font-weight:600; font-size:.9rem; margin-top:4px}
+  .stat small{color:var(--muted); font-size:.78rem}
+
+  .about{padding:24px 28px}
+  .about p{color:#c9d4e0}
+  .about p + p{margin-top:12px}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  .more{margin-top:14px; color:var(--muted); font-size:.9rem}
+  .card{padding:20px 22px; display:flex; flex-direction:column; transition:border-color .15s, transform .15s}
+  .card:hover{border-color:var(--accent2); transform:translateY(-2px)}
+  .card h3{font-family:var(--serif); font-size:1.15rem; display:flex; justify-content:space-between}
+  .card h3 a{color:var(--text)}
+  .card h3 .ar{color:var(--muted); font-family:sans-serif}
+  .card .kind{color:var(--accent2); font-size:.8rem; font-weight:600}
+  .card p{color:var(--muted); font-size:.92rem; margin:10px 0 14px; flex:1}
+  .tags{display:flex; gap:6px; flex-wrap:wrap; border-top:1px solid var(--border); padding-top:12px}
+  .tag{font-size:.74rem; color:var(--accent); background:#0c1b24; border:1px solid #214451; padding:2px 10px; border-radius:999px}
+
   .skills{display:flex; gap:8px; flex-wrap:wrap}
-  .skills span{
-    background:var(--panel); border:1px solid var(--border);
-    padding:6px 13px; border-radius:6px; font-size:0.88rem; color:var(--muted)
+  .skills span{background:var(--panel); border:1px solid var(--border); padding:6px 14px; border-radius:999px; font-size:.86rem}
+
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .col{padding:18px 22px}
+  .col h4{font-size:.72rem; letter-spacing:1px; color:var(--muted); margin-bottom:6px}
+  .item{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0}
+  .item + .item{border-top:1px solid var(--border)}
+  .item b{font-family:var(--serif); font-size:1.02rem; display:block}
+  .item small{color:var(--muted); font-size:.82rem}
+  .pill{font-size:.66rem; font-weight:700; padding:2px 10px; border-radius:999px; white-space:nowrap; border:1px solid}
+  .pill.prog{color:#d29922; border-color:#d2992288; background:#d299221a}
+  .pill.done{color:var(--accent); border-color:#39d0d888; background:#39d0d81a}
+  .pill.mem{color:var(--accent2); border-color:#58a6ff88; background:#58a6ff1a}
+
+  .outside{display:flex; gap:28px; align-items:center; padding:24px}
+  .outside img{width:260px; max-width:100%; border-radius:10px; border:1px solid var(--border)}
+  .outside p{color:#c9d4e0; flex:1; min-width:240px}
+
+  footer{margin-top:56px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:.9rem; text-align:center}
+
+  @media (max-width:720px){
+    .glance{grid-template-columns:1fr 1fr}
+    .grid,.grid.three,.cols{grid-template-columns:1fr}
+    .hero,.outside{flex-direction:column; text-align:center}
+    .links{justify-content:center}
+    .hero h1{font-size:2.1rem}
   }
-  .about{display:flex; gap:24px; align-items:flex-start}
-  .avatar{width:110px; height:110px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); flex-shrink:0}
-  .about .body{flex:1; min-width:240px}
-  .about p{color:var(--muted)}
-  .about li{color:var(--muted); margin-left:20px; margin-top:4px}
-  .outside{display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap}
-  .outside img{width:300px; max-width:100%; border-radius:8px; border:1px solid var(--border)}
-  .outside p{color:var(--muted); flex:1; min-width:240px}
-  footer{
-    margin-top:56px; padding-top:24px; border-top:1px solid var(--border);
-    color:var(--muted); font-size:0.9rem; text-align:center
-  }
-  footer a{color:var(--link); text-decoration:none}
-  @media (max-width:560px){ .about{flex-direction:column; align-items:center; text-align:center} }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="masthead">
-    <h1>Aiden Palladino</h1>
-    <p class="role">Cybersecurity Student</p>
+  <header class="panel hero">
+    <img src="headshot.jpg" alt="Aiden Palladino">
+    <div>
+      <div class="prompt">aiden@usf:~$ whoami<span class="cur">&#9612;</span></div>
+      <h1>Aiden Palladino</h1>
+      <p class="role">Cybersecurity student at USF Bellini · SOC, cloud security &amp; IT</p>
+      <p class="status">Open to SOC, cloud security and IT internships · Graduating Dec 2027</p>
+      <div class="links">
+        <a href="https://github.com/AidenPalladino">GitHub</a>
+        <a href="https://linkedin.com/in/aiden-palladino">LinkedIn</a>
+        <a href="mailto:aidenpalladino@usf.edu">Email</a>
+        <a href="Aiden_Palladino_Resume.pdf">Resume</a>
+      </div>
+    </div>
   </header>
 
-  <div class="links">
-    <a href="https://github.com/AidenPalladino">GitHub</a>
-    <a href="https://linkedin.com/in/aiden-palladino">LinkedIn</a>
-    <a href="mailto:aidenpalladino@usf.edu">Email</a>
-    <a href="Aiden_Palladino_Resume.pdf">Resume</a>
-  </div>
+  <section>
+    <div class="sh"><h2>At a glance</h2></div>
+    <p class="sub">School, honors and experience</p>
+    <div class="glance">
+      <div class="panel stat"><b>3.82</b><span>Cumulative GPA</span><small>USF Bellini College</small></div>
+      <div class="panel stat"><b>Dean's List</b><span>Academic honors</span><small>USF Bellini College</small></div>
+      <div class="panel stat"><b>ReliaQuest</b><span>SecOps Labs, completed</span><small>Fall 2026 · alert triage</small></div>
+      <div class="panel stat"><b>Dec 2027</b><span>Expected graduation</span><small>Cybersecurity · USF Bellini</small></div>
+    </div>
+  </section>
 
   <section>
-    <h2>About</h2>
-    <div class="about">
-      <img class="avatar" src="headshot.jpg" alt="Aiden Palladino">
-      <div class="body">
-        <p>
-          I'm a junior studying Cybersecurity at USF's Bellini College, with a 3.82 GPA
-          and Dean's List recognition. I'm graduating in December 2027 and looking for
-          internship opportunities in security operations, threat detection, or cloud security.
-        </p>
-        <p style="margin-top:12px">
-          This fall, I completed ReliaQuest's Security Operations Labs program, gaining
-          hands-on experience with alert triage, log analysis, and incident investigations.
-          Outside the program, I've been building cybersecurity projects involving Wazuh,
-          Python, and AWS to continue developing my skills.
-        </p>
-        <p style="margin-top:12px">
-          I'm also involved in Whitehatters, USF's cybersecurity club, am a member
-          of Delta Tau Delta, and am currently studying for CompTIA Security+.
-        </p>
+    <div class="sh"><h2>About</h2></div>
+    <p class="sub">A bit more than fits in a GitHub bio</p>
+    <div class="panel about">
+      <p>
+        I'm a junior studying Cybersecurity at USF's Bellini College, with a 3.82 GPA
+        and Dean's List recognition. I'm graduating in December 2027 and looking for
+        internship opportunities in SOC, cloud security, or IT.
+      </p>
+      <p>
+        This fall, I completed ReliaQuest's Security Operations Labs program, gaining
+        hands-on experience with alert triage, log analysis, and incident investigations.
+        Outside the program, I've been building cybersecurity projects involving Wazuh,
+        Python, and AWS to continue developing my skills.
+      </p>
+      <p>
+        I'm also involved in Whitehatters, USF's cybersecurity club, am a member
+        of Delta Tau Delta, and am currently studying for CompTIA Security+.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Projects</h2></div>
+    <p class="sub">My three main projects · each one links to its repo</p>
+    <div class="grid three">
+      <div class="panel card">
+        <h3><a href="https://github.com/AidenPalladino/wazuh-siem-lab">Wazuh SIEM Lab</a><span class="ar">↗</span></h3>
+        <span class="kind">Home lab · Detection</span>
+        <p>A Wazuh SIEM with a Kali endpoint. I ran an SSH brute-force attack against the
+        endpoint and followed it from the agent to a MITRE ATT&amp;CK-mapped alert on the dashboard.</p>
+        <div class="tags"><span class="tag">Wazuh</span><span class="tag">SIEM</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Blue Team</span></div>
+      </div>
+      <div class="panel card">
+        <h3><a href="https://github.com/AidenPalladino/phishing-analyzer">Phishing Email Analyzer</a><span class="ar">↗</span></h3>
+        <span class="kind">Tool · Email security</span>
+        <p>A Python and Streamlit tool that triages a suspicious email with rule-based checks
+        plus a local AI second opinion through Ollama, so no email content leaves the machine. Includes tests.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Phishing</span><span class="tag">Streamlit</span><span class="tag">SOC</span></div>
+      </div>
+      <div class="panel card">
+        <h3><a href="https://github.com/AidenPalladino/aws-labs">AWS Labs</a><span class="ar">↗</span></h3>
+        <span class="kind">Labs · Cloud security</span>
+        <p>Three separate AWS Academy labs: building a VPC with a web server,
+        restricting access with security groups and network ACLs, and alerting on
+        security group changes and failed logins with CloudTrail and CloudWatch.</p>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">VPC</span><span class="tag">CloudTrail</span><span class="tag">CloudWatch</span></div>
+      </div>
+    </div>
+    <p class="more">Also on GitHub: <a href="https://github.com/AidenPalladino/detection-labs">Detection Labs</a> · <a href="https://github.com/AidenPalladino/HTB-Writeups">Hack The Box Write-ups</a> · <a href="https://github.com/AidenPalladino?tab=repositories">all repos →</a></p>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Skills</h2></div>
+    <p class="sub">What I use in the labs</p>
+    <div class="skills">
+      <span>Python</span><span>C / C++</span><span>Linux</span><span>Kali Linux</span>
+      <span>Wazuh</span><span>Suricata</span><span>Wireshark</span><span>Nmap</span>
+      <span>Metasploit</span><span>Windows Event Viewer</span><span>MITRE ATT&amp;CK</span>
+      <span>STIX</span><span>AWS</span><span>Log Analysis</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Credentials &amp; community</h2></div>
+    <p class="sub">What I'm working toward and who I'm involved with</p>
+    <div class="cols">
+      <div class="panel col">
+        <h4>CERTIFICATIONS &amp; PROGRAMS</h4>
+        <div class="item"><div><b>CompTIA Security+</b><small>Studying for the exam</small></div><span class="pill prog">IN PROGRESS</span></div>
+        <div class="item"><div><b>Deloitte Cyber Job Simulation</b><small>Virtual program on Forage</small></div><span class="pill done">COMPLETED</span></div>
+      </div>
+      <div class="panel col">
+        <h4>INVOLVEMENT</h4>
+        <div class="item"><div><b>Whitehatters</b><small>USF's cybersecurity club</small></div><span class="pill mem">MEMBER</span></div>
+        <div class="item"><div><b>Delta Tau Delta</b><small>Fraternity</small></div><span class="pill mem">MEMBER</span></div>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>Projects</h2>
-
-    <div class="card">
-      <h3><a href="https://github.com/AidenPalladino/aws-labs">AWS Labs</a></h3>
-      <p>Three separate AWS Academy labs: building a VPC with a web server,
-      restricting access with security groups and network ACLs, and alerting on
-      security group changes and failed logins with CloudTrail and CloudWatch.</p>
-      <div class="tags"><span class="tag">AWS</span><span class="tag">VPC</span><span class="tag">CloudTrail</span><span class="tag">CloudWatch</span></div>
-    </div>
-
-    <div class="card">
-      <h3><a href="https://github.com/AidenPalladino/wazuh-siem-lab">Wazuh SIEM Lab</a></h3>
-      <p>A Wazuh SIEM with a Kali endpoint. I ran an SSH brute-force attack against the
-      endpoint and followed it from the agent to a MITRE ATT&amp;CK-mapped alert on the dashboard.</p>
-      <div class="tags"><span class="tag">Wazuh</span><span class="tag">SIEM</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Blue Team</span></div>
-    </div>
-
-    <div class="card">
-      <h3><a href="https://github.com/AidenPalladino/phishing-analyzer">Phishing Email Analyzer</a></h3>
-      <p>A Python and Streamlit tool that triages a suspicious email with rule-based checks
-      plus a local AI second opinion through Ollama, so no email content leaves the machine. Includes tests.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Phishing</span><span class="tag">Streamlit</span><span class="tag">SOC</span></div>
-    </div>
-
-    <div class="card">
-      <h3><a href="https://github.com/AidenPalladino/detection-labs">Detection Labs</a></h3>
-      <p>Three small labs: a Python tool that flags SSH brute-force attempts in auth logs
-      (checked against a live Hydra attack), a Suricata IDS with a custom rule tested on my own
-      traffic, and a file integrity monitor that catches tampering with SHA-256 hashes.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Suricata</span><span class="tag">IDS</span><span class="tag">Log Analysis</span><span class="tag">Blue Team</span></div>
-    </div>
-
-    <div class="card">
-      <h3><a href="https://github.com/AidenPalladino/HTB-Writeups">Hack The Box Write-ups</a></h3>
-      <p>Write-ups of Hack The Box machines and Academy modules, covering web exploitation, Metasploit, and password attacks.</p>
-      <div class="tags"><span class="tag">Pentesting</span><span class="tag">Nmap</span><span class="tag">Hashcat</span></div>
-    </div>
-
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <div class="skills">
-      <span>Python</span><span>C / C++</span><span>Linux</span><span>Nmap</span>
-      <span>Metasploit</span><span>Wireshark</span><span>Kali Linux</span>
-      <span>Windows Event Viewer</span><span>MITRE ATT&amp;CK</span><span>STIX</span>
-      <span>AWS</span><span>Log Analysis</span>
-    </div>
-  </section>
-
-  <section>
-    <h2>Outside of Class</h2>
-    <div class="outside">
+    <div class="sh"><h2>Outside of class</h2></div>
+    <p class="sub">The non-security part</p>
+    <div class="panel outside">
       <img src="outside-masters.jpg" alt="Aiden at Augusta National">
       <p>Outside of cybersecurity, I've played sports my whole life, and that team
       mindset led me to join Delta Tau Delta and become part of a great brotherhood.

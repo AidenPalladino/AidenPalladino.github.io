@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aiden Palladino</title>
+<title>Aiden Palladino · Cybersecurity Portfolio</title>
+<meta name="description" content="Aiden Palladino, Cybersecurity student at USF Bellini. SOC, cloud security and IT projects: Wazuh SIEM lab, AI-assisted phishing analyzer, AWS security labs.">
+<meta name="theme-color" content="#0b111a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aidenpalladino.github.io/">
+<meta property="og:title" content="Aiden Palladino · Cybersecurity Portfolio">
+<meta property="og:description" content="Cybersecurity student at USF Bellini. SOC, cloud security and IT projects.">
+<meta property="og:image" content="https://aidenpalladino.github.io/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b111a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%2339d0d8' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#0b111a; --panel:#101926; --panel2:#0a1018; --border:#1e2b3b;
@@ -61,7 +70,9 @@
   .card{padding:20px 22px; display:flex; flex-direction:column; transition:border-color .15s, transform .15s}
   .card:hover{border-color:var(--accent2); transform:translateY(-2px)}
   .card h3{font-family:var(--serif); font-size:1.15rem; display:flex; justify-content:space-between}
+  .card{position:relative}
   .card h3 a{color:var(--text)}
+  .card h3 a::after{content:""; position:absolute; inset:0; border-radius:12px}
   .card h3 .ar{color:var(--muted); font-family:sans-serif}
   .card .kind{color:var(--accent2); font-size:.8rem; font-weight:600}
   .card p{color:var(--muted); font-size:.92rem; margin:10px 0 14px; flex:1}
@@ -84,7 +95,7 @@
   .pill.mem{color:var(--accent2); border-color:#58a6ff88; background:#58a6ff1a}
 
   .outside{display:flex; gap:28px; align-items:center; padding:24px}
-  .outside img{width:260px; max-width:100%; border-radius:10px; border:1px solid var(--border)}
+  .outside img{width:260px; max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border)}
   .outside p{color:#c9d4e0; flex:1; min-width:240px}
 
   footer{margin-top:56px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:.9rem; text-align:center}
@@ -95,6 +106,13 @@
     .hero,.outside{flex-direction:column; text-align:center}
     .links{justify-content:center}
     .hero h1{font-size:2.1rem}
+    .glance{gap:10px}
+    .stat{padding:14px 16px}
+    .stat b{font-size:1.3rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cur,.sh::before{animation:none}
+    .card,.links a{transition:none}
   }
 </style>
 </head>
@@ -102,7 +120,7 @@
 <div class="wrap">
 
   <header class="panel hero">
-    <img src="headshot.jpg" alt="Aiden Palladino">
+    <img src="headshot.jpg" alt="Aiden Palladino" width="150" height="150">
     <div>
       <div class="prompt">aiden@usf:~$ whoami<span class="cur">&#9612;</span></div>
       <h1>Aiden Palladino</h1>
@@ -112,7 +130,7 @@
         <a href="https://github.com/AidenPalladino">GitHub</a>
         <a href="https://linkedin.com/in/aiden-palladino">LinkedIn</a>
         <a href="mailto:aidenpalladino@usf.edu">Email</a>
-        <a href="Aiden_Palladino_Resume.pdf">Resume</a>
+        <a href="Aiden_Palladino_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
     </div>
   </header>
@@ -122,7 +140,7 @@
     <p class="sub">School, honors and experience</p>
     <div class="glance">
       <div class="panel stat"><b>3.82</b><span>Cumulative GPA</span><small>USF Bellini College</small></div>
-      <div class="panel stat"><b>Dean's List</b><span>Academic honors</span><small>USF Bellini College</small></div>
+      <div class="panel stat"><b>3&times;</b><span>Dean's List</span><small>Fall 2025 &ndash; Fall 2026</small></div>
       <div class="panel stat"><b>ReliaQuest</b><span>SecOps Labs, completed</span><small>Fall 2026 · alert triage</small></div>
       <div class="panel stat"><b>Dec 2027</b><span>Expected graduation</span><small>Cybersecurity · USF Bellini</small></div>
     </div>
@@ -134,7 +152,7 @@
     <div class="panel about">
       <p>
         I'm a junior studying Cybersecurity at USF's Bellini College, with a 3.82 GPA
-        and Dean's List recognition. I'm graduating in December 2027 and looking for
+        and three semesters on the Dean's List. I'm graduating in December 2027 and looking for
         internship opportunities in SOC, cloud security, or IT.
       </p>
       <p>
@@ -155,21 +173,21 @@
     <p class="sub">My three main projects · each one links to its repo</p>
     <div class="grid three">
       <div class="panel card">
-        <h3><a href="https://github.com/AidenPalladino/wazuh-siem-lab">Wazuh SIEM Lab</a><span class="ar">↗</span></h3>
+        <h3><a href="https://github.com/AidenPalladino/wazuh-siem-lab">Wazuh SIEM Lab</a><span class="ar" aria-hidden="true">↗</span></h3>
         <span class="kind">Home lab · Detection</span>
-        <p>A Wazuh SIEM with a Kali endpoint. I ran an SSH brute-force attack against the
-        endpoint and followed it from the agent to a MITRE ATT&amp;CK-mapped alert on the dashboard.</p>
+        <p>A Wazuh SIEM with a Kali endpoint. I ran a Hydra SSH brute-force against the
+        endpoint: Wazuh raised 276 alerts and grouped 45 failed logins into one MITRE ATT&amp;CK brute-force alert.</p>
         <div class="tags"><span class="tag">Wazuh</span><span class="tag">SIEM</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Blue Team</span></div>
       </div>
       <div class="panel card">
-        <h3><a href="https://github.com/AidenPalladino/phishing-analyzer">Phishing Email Analyzer</a><span class="ar">↗</span></h3>
+        <h3><a href="https://github.com/AidenPalladino/phishing-analyzer">Phishing Email Analyzer</a><span class="ar" aria-hidden="true">↗</span></h3>
         <span class="kind">Tool · Email security</span>
-        <p>A Python and Streamlit tool that triages a suspicious email with rule-based checks
-        plus a local AI second opinion through Ollama, so no email content leaves the machine. Includes tests.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Phishing</span><span class="tag">Streamlit</span><span class="tag">SOC</span></div>
+        <p>Scores suspicious emails 0&ndash;10 with 20+ rule checks plus a local Llama 3.2 second opinion,
+        so no email leaves the machine. A watcher script triages a folder on its own, logs results and alerts on high scores.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Phishing</span><span class="tag">Ollama</span><span class="tag">Automation</span></div>
       </div>
       <div class="panel card">
-        <h3><a href="https://github.com/AidenPalladino/aws-labs">AWS Labs</a><span class="ar">↗</span></h3>
+        <h3><a href="https://github.com/AidenPalladino/aws-labs">AWS Labs</a><span class="ar" aria-hidden="true">↗</span></h3>
         <span class="kind">Labs · Cloud security</span>
         <p>Three separate AWS Academy labs: building a VPC with a web server,
         restricting access with security groups and network ACLs, and alerting on
@@ -184,10 +202,11 @@
     <div class="sh"><h2>Skills</h2></div>
     <p class="sub">What I use in the labs</p>
     <div class="skills">
-      <span>Python</span><span>C / C++</span><span>Linux</span><span>Kali Linux</span>
-      <span>Wazuh</span><span>Suricata</span><span>Wireshark</span><span>Nmap</span>
-      <span>Metasploit</span><span>Windows Event Viewer</span><span>MITRE ATT&amp;CK</span>
-      <span>STIX</span><span>AWS</span><span>Log Analysis</span>
+      <span>SIEM &amp; Alert Triage</span><span>Log Analysis</span><span>Phishing Analysis</span><span>MITRE ATT&amp;CK</span>
+      <span>GreyMatter</span><span>Wazuh</span><span>Suricata</span><span>Wireshark</span><span>Nmap</span>
+      <span>Burp Suite</span><span>Metasploit</span><span>Hydra</span>
+      <span>AWS</span><span>Linux / Kali</span><span>Windows</span><span>Active Directory</span>
+      <span>Python</span><span>SQL</span><span>C</span>
     </div>
   </section>
 
@@ -197,8 +216,8 @@
     <div class="cols">
       <div class="panel col">
         <h4>CERTIFICATIONS &amp; PROGRAMS</h4>
-        <div class="item"><div><b>CompTIA Security+</b><small>Studying for the exam</small></div><span class="pill prog">IN PROGRESS</span></div>
-        <div class="item"><div><b>Deloitte Cyber Job Simulation</b><small>Virtual program on Forage</small></div><span class="pill done">COMPLETED</span></div>
+        <div class="item"><div><b>CompTIA Security+</b><small>Exam planned for January 2027</small></div><span class="pill prog">IN PROGRESS</span></div>
+        <div class="item"><div><b>Deloitte Cyber Job Simulation</b><small>Virtual program on Forage · Nov 2026</small></div><span class="pill done">COMPLETED</span></div>
       </div>
       <div class="panel col">
         <h4>INVOLVEMENT</h4>
@@ -212,7 +231,7 @@
     <div class="sh"><h2>Outside of class</h2></div>
     <p class="sub">The non-security part</p>
     <div class="panel outside">
-      <img src="outside-masters.jpg" alt="Aiden at Augusta National">
+      <img src="outside-masters.jpg" alt="Aiden at Augusta National" width="260" height="271" loading="lazy">
       <p>Outside of cybersecurity, I've played sports my whole life, and that team
       mindset led me to join Delta Tau Delta and become part of a great brotherhood.
       On most days you can find me in the gym or hanging out with friends and family.</p>
